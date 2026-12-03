@@ -1447,3 +1447,134 @@
 :root[data-theme="dark"] .sys-pill.sys-card .rg-letter circle { fill: #2a2722; }
 .sys-svg[data-focus] .rg-card, .sys-svg[data-focus] .rg-link { opacity: 1; }
 .sys-pill.sys-card .rg-chip text { font-size: 10px; }
+
+/* ------------------------------------------------------------------ CI/CD pipeline */
+.cd-station[data-active] rect.sys-card-bg { stroke: #2e6bd1; stroke-width: 2.4; }
+.sys-card text.sys-card-text.cd-name { font-size: 12.5px; }
+.sys-card text.sys-card-text.cd-mono, .sys-card text.cd-mono { font-family: var(--mono); }
+.sys-card text.sys-card-text.cd-right { text-anchor: end; }
+.sys-card text.sys-card-text.cd-group { text-transform: uppercase; letter-spacing: 0.06em; font-size: 9.5px; }
+.cd-icon circle { fill: #efe8dc; stroke: var(--sys-ink); stroke-width: 1.2; }
+.cd-icon path, .cd-icon rect { fill: none; stroke: var(--sys-ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.cd-icon circle + circle, .cd-icon rect + rect + circle { fill: var(--sys-ink); }
+/* a status always carries an icon and words; colour only helps */
+.sys-pill.sys-card .cd-status rect { stroke-width: 1.2; fill: #f1ebe1; stroke: #cfc5b6; }
+.sys-pill.sys-card .cd-status text { font: 600 10.5px var(--mono); fill: #2a2722; text-anchor: start; }
+.sys-pill.sys-card .cd-status .cd-status-icon { font-weight: 800; }
+.sys-pill.sys-card .cd-status[data-status="run"] rect { fill: #d9e6f7; stroke: #2e6bd1; }
+.sys-pill.sys-card .cd-status[data-status="ok"] rect { fill: #dcebd8; stroke: #2e7a3a; }
+.sys-pill.sys-card .cd-status[data-status="fail"] rect { fill: #f8d9d4; stroke: #b8372b; }
+.sys-pill.sys-card .cd-status[data-status="wait"] rect { fill: #fbecc8; stroke: #a87a14; }
+.sys-pill.sys-card .cd-status[data-status="neutral"] rect { fill: #ece3f6; stroke: #a690cf; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-status rect { fill: #f1ebe1; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-status[data-status="run"] rect { fill: #d9e6f7; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-status[data-status="ok"] rect { fill: #dcebd8; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-status[data-status="fail"] rect { fill: #f8d9d4; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-status[data-status="wait"] rect { fill: #fbecc8; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-status[data-status="neutral"] rect { fill: #ece3f6; }
+.sys-card .cd-job text.cd-status-icon { font: 800 11px var(--mono); fill: #7a7266; text-anchor: start; }
+.sys-card .cd-job[data-status="run"] text.cd-status-icon, .sys-card .cd-job[data-status="run"] text.cd-right { fill: #2e6bd1; }
+.sys-card .cd-job[data-status="ok"] text.cd-status-icon, .sys-card .cd-job[data-status="ok"] text.cd-right { fill: #2e7a3a; }
+.sys-card .cd-job[data-status="fail"] text.cd-status-icon, .sys-card .cd-job[data-status="fail"] text.cd-right { fill: #b8372b; }
+.sys-card .cd-job[data-status="wait"] text.cd-status-icon, .sys-card .cd-job[data-status="wait"] text.cd-right { fill: #8a6410; }
+.sys-card .cd-job[data-status="idle"] text.cd-right { fill: #8a8378; font-weight: 400; }
+/* arrows, gate, moving cards */
+.cd-arrow path { fill: none; stroke: var(--text-2); stroke-width: 1.6; opacity: 0.55; stroke-linecap: round; stroke-linejoin: round; }
+.cd-arrow.on path { stroke: #d98a3a; stroke-width: 3; opacity: 1; }
+.cd-gate rect { fill: #fffdf8; stroke: var(--sys-ink); stroke-width: 1.2; }
+.cd-gate[data-state="wait"] rect { fill: #fbecc8; stroke: #a87a14; stroke-width: 1.8; }
+.cd-gate[data-state="ok"] rect { fill: #dcebd8; stroke: #2e7a3a; }
+.cd-gate text { font: 700 10.5px var(--mono); fill: #2a2722; text-anchor: middle; }
+.cd-token rect { fill: #ffe0b8; stroke: var(--sys-ink); stroke-width: 1.4; }
+.cd-token[data-kind="artifact"] rect { fill: #e1d8f7; }
+.cd-token text { font: 700 11px var(--mono); fill: #2a2722; text-anchor: middle; }
+/* the two little websites */
+.sys-pill.sys-card .cd-site-bg { fill: #fffdf8; stroke: #cfc5b6; stroke-width: 1; }
+.sys-pill.sys-card .cd-site-bar { fill: #efe8dc; stroke: none; }
+.sys-pill.sys-card .cd-site-search { fill: #d9e6f7; stroke: #2e6bd1; stroke-width: 1; }
+.sys-pill.sys-card .cd-site-row { fill: #f6efe4; stroke: none; }
+.sys-pill.sys-card .cd-instance rect { fill: #f6efe4; stroke: #e0d6c6; }
+.sys-pill.sys-card .cd-instance[data-v="2"] rect { fill: #e8e0f7; stroke: #a690cf; }
+.sys-pill.sys-card .cd-instance[data-traffic="off"] rect { stroke-dasharray: 4 3; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-site-bg { fill: #fffdf8; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-site-bar { fill: #efe8dc; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-site-search { fill: #d9e6f7; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-site-row { fill: #f6efe4; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-instance rect { fill: #f6efe4; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-instance[data-v="2"] rect { fill: #e8e0f7; }
+.fig-button.disabled { opacity: 0.45; }
+.sys-svg[data-focus] .cd-arrow, .sys-svg[data-focus] .cd-token, .sys-svg[data-focus] .fig-button { opacity: 1; }
+/* phones: the pipeline turns vertical, so the figure keeps its full height and never scrolls sideways */
+@media (max-width: 760px) {
+  .iso-art[data-topic="ci-cd"] { overflow-x: visible; }
+  .iso-art[data-topic="ci-cd"]::after { display: none !important; }
+  .iso-art[data-topic="ci-cd"] .figure-host svg { min-width: 0 !important; max-height: none !important; width: 100%; height: auto; }
+}
+.sys-pill.sys-card .cd-status text { font-size: 10px; }
+.sys-card text.sys-card-text.cd-name { font-size: 12px; }
+
+/* ------------------------------------------------------------------ CI/CD: one focus per step, larger type */
+.sys-card text.sys-card-text.cd-name { font: 700 14px var(--font); }
+.sys-card text.sys-card-text.cd-h { font: 700 15.5px var(--font); }
+.sys-card text.sys-card-text.cd-t { font: 400 13px var(--font); }
+.sys-card text.sys-card-text.cd-t.strong { font-weight: 700; }
+.sys-card text.sys-card-text.cd-s { font: 400 12px var(--font); fill: #5d574c; }
+.sys-card text.sys-card-text.cd-mono { font-family: var(--mono); }
+.sys-card text.sys-card-text.cd-t.cd-mono { font-size: 12.5px; }
+.sys-card text.sys-card-text.cd-right { text-anchor: end; }
+.sys-card text.sys-card-text.muted { fill: #7a7266; }
+.sys-card text.sys-card-text.bad { fill: #b8372b; }
+.sys-card text.sys-card-text.warn { fill: #8a6410; }
+.sys-pill.sys-card .cd-status text.cd-pill-text { font: 700 12px var(--font); fill: #2a2722; text-anchor: start; }
+.sys-pill.sys-card .cd-status text.cd-pill-icon { font: 800 12px var(--mono); fill: #2a2722; text-anchor: start; }
+/* only the stations this step talks about stay bright */
+.cd-station:not([data-focus]) { opacity: 0.55; }
+.cd-station[data-focus] rect.sys-card-bg { stroke: #2e6bd1; stroke-width: 2.6; }
+.sys-svg[data-focus] .cd-station:not([data-focus]) { opacity: 0.55; }
+/* job rows: icon + name + status in words */
+.sys-pill.sys-card .cd-job rect { fill: #f6efe4; stroke: #e2d8c8; stroke-width: 1; }
+.sys-pill.sys-card .cd-job[data-status="run"] rect { fill: #e3ecf9; stroke: #2e6bd1; }
+.sys-pill.sys-card .cd-job[data-status="ok"] rect { fill: #e4f1df; stroke: #7fb57a; }
+.sys-pill.sys-card .cd-job[data-status="fail"] rect { fill: #fbe2de; stroke: #b8372b; stroke-width: 1.6; }
+.sys-pill.sys-card .cd-job[data-status="wait"] rect { fill: #fbf0d6; stroke: #a87a14; }
+.sys-card text.cd-row-icon { font: 800 13px var(--mono); fill: #7a7266; text-anchor: start; }
+.sys-card .cd-job[data-status="run"] text.cd-row-icon, .sys-card .cd-step[data-status="run"] text.cd-row-icon { fill: #2e6bd1; }
+.sys-card .cd-job[data-status="ok"] text.cd-row-icon, .sys-card .cd-step[data-status="ok"] text.cd-row-icon { fill: #2e7a3a; }
+.sys-card .cd-job[data-status="fail"] text.cd-row-icon, .sys-card .cd-job[data-status="fail"] text.cd-right { fill: #b8372b; }
+.sys-card .cd-job[data-status="ok"] text.cd-right { fill: #2e7a3a; }
+.sys-card .cd-job[data-status="run"] text.cd-right { fill: #2e6bd1; }
+.sys-card .cd-step[data-status="run"] text.cd-s { font-weight: 700; fill: #2a2722; }
+.sys-card .cd-step[data-status="idle"] text.cd-s { fill: #8a8378; }
+.sys-pill.sys-card .cd-commit rect { fill: #fff3e3; stroke: #e0b27a; }
+.sys-pill.sys-card .cd-alert rect { fill: #fbe2de; stroke: #b8372b; stroke-width: 1.4; }
+.sys-pill.sys-card .cd-artifact rect { fill: #ece5f8; stroke: #8f78c4; stroke-width: 1.6; }
+.sys-pill.sys-card .cd-artifact[data-empty] rect { fill: #f6efe4; stroke: #cfc5b6; stroke-dasharray: 5 4; }
+.sys-pill.sys-card .cd-option rect { fill: #f6efe4; stroke: #cfc5b6; stroke-width: 1.2; }
+.sys-pill.sys-card .cd-option[data-on] rect { fill: #e3ecf9; stroke: #2e6bd1; stroke-width: 2.2; }
+.cd-option { cursor: pointer; }
+.sys-pill.sys-card .cd-option:focus-visible rect, .sys-pill.sys-card .cd-option:hover rect { stroke: #2e6bd1; }
+.cd-option:focus-visible { outline: none; }
+.sys-pill.sys-card .cd-tile rect { fill: #e4f1df; stroke: #7fb57a; }
+.sys-pill.sys-card .cd-tile[data-bad] rect { fill: #fbe2de; stroke: #b8372b; }
+.sys-pill.sys-card .cd-instance rect { fill: #f6efe4; stroke: #d8cdbb; }
+.sys-pill.sys-card .cd-instance[data-v="2"] rect { fill: #ece5f8; stroke: #8f78c4; }
+.sys-pill.sys-card .cd-site-bg { fill: #fffdf8; stroke: #cfc5b6; }
+.sys-pill.sys-card .cd-site-row { fill: #f6efe4; }
+.cd-token text { font: 700 12.5px var(--mono); }
+.cd-gate text { font: 700 11.5px var(--font); }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-job rect { fill: #f6efe4; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-job[data-status="run"] rect { fill: #e3ecf9; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-job[data-status="ok"] rect { fill: #e4f1df; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-job[data-status="fail"] rect { fill: #fbe2de; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-job[data-status="wait"] rect { fill: #fbf0d6; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-commit rect { fill: #fff3e3; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-alert rect { fill: #fbe2de; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-artifact rect { fill: #ece5f8; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-artifact[data-empty] rect { fill: #f6efe4; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-option rect { fill: #f6efe4; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-option[data-on] rect { fill: #e3ecf9; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-tile rect { fill: #e4f1df; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-tile[data-bad] rect { fill: #fbe2de; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-instance rect { fill: #f6efe4; }
+:root[data-theme="dark"] .sys-pill.sys-card .cd-instance[data-v="2"] rect { fill: #ece5f8; }
+.sys-svg .sys-pill.sys-card.cd-station[data-part]:not([data-focus]), .sys-svg[data-focus] .sys-pill.sys-card.cd-station[data-part]:not([data-focus]) { opacity: 0.5; }

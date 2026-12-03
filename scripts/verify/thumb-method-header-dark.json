@@ -1,0 +1,1 @@
+[["wait",3500],["eval","document.activeElement && document.activeElement.blur();'x'"],["shot","public/method-header-dark.png","html",1.1,[270,290,1140,585]]]

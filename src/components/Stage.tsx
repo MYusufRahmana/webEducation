@@ -323,7 +323,7 @@ export function LearningStage({
       </dl>
 
       <div className="stage-figure" ref={box} hidden={hidden && !isFull}>
-        <div className="iso-art iso" data-theme={theme} data-kind={kind}>
+        <div className="iso-art iso" data-theme={theme} data-kind={kind} data-topic={topic.slug}>
           <FigureBoundary
             onRetry={() => setFigures((value) => ({ ...value, [kind]: stageOf(topic, kind, true) }))}
             fallback={(retry) => (

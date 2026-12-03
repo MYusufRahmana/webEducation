@@ -12,6 +12,7 @@ import { dbIndex } from "./db-index";
 import { sharding } from "./sharding";
 import { rateLimit } from "./rate-limit";
 import { waitingRoom } from "./waiting-room";
+import { cicd } from "./cicd";
 import type { TopicModule } from "./types";
 import { REFERENCES } from "../references";
 
@@ -21,10 +22,11 @@ export const CATEGORIES = [
   { id: "data", name: "Data dan Penyimpanan", description: "Di mana data dan file disimpan, dan bagaimana mereka tetap aman." },
   { id: "komunikasi", name: "Komunikasi", description: "Bagaimana aplikasi dan layanan saling berbicara dan bertukar pekerjaan." },
   { id: "keamanan", name: "Keamanan", description: "Bagaimana data dan layanan dilindungi." },
+  { id: "operasional", name: "Operasional", description: "Bagaimana aplikasi dibangun, dirilis, dan dijaga tetap berjalan." },
 ];
 
 /** Published lessons, in curriculum order. */
-export const TOPICS: TopicModule<any>[] = [loadBalancer, dns, routing, cdn, api, messageQueue, objectStorage, replication, cache, dbIndex, sharding, https, rateLimit, waitingRoom];
+export const TOPICS: TopicModule<any>[] = [loadBalancer, dns, routing, cdn, api, messageQueue, objectStorage, replication, cache, dbIndex, sharding, https, rateLimit, waitingRoom, cicd];
 
 /** Old lesson addresses that now live inside another lesson. */
 const SLUG_ALIASES: Record<string, string> = { "dns-sehari-hari": "dns" };
@@ -47,7 +49,7 @@ export interface CatalogItem {
 }
 
 /** Where each reference sits in its category: right after this lesson. */
-const REFERENCE_AFTER: Record<string, string> = { "respons-api": "api" };
+const REFERENCE_AFTER: Record<string, string> = { "method-header": "api", "respons-api": "api" };
 
 /** Categories that have lessons, each with its lessons and references in curriculum order. */
 export const catalog = () =>

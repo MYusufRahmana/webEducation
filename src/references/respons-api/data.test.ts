@@ -49,7 +49,7 @@ describe("Respons API reference", () => {
   it("the old lesson address leads to the reference, which sits after API in the course list", () => {
     expect(referenceBySlug("request-gagal")!.slug).toBe("respons-api");
     const kom = catalog().find((c) => c.id === "komunikasi")!;
-    expect(kom.lessons.map((l) => l.slug)).toEqual(["api", "respons-api", "message-queue"]);
+    expect(kom.lessons.map((l) => l.slug)).toEqual(["api", "method-header", "respons-api", "message-queue"]);
   });
 
   it("the global search opens a single note", () => {
