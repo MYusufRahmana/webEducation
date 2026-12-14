@@ -1,0 +1,1 @@
+[["wait", 3000], ["eval", "try{localStorage.setItem('webedukasi.view','system')}catch(e){}; location.search='?topik=streaming-video&langkah=bitrate'; 'go'"], ["wait", 9000], ["eval", "[...document.querySelectorAll('.stage-buttons button')].find(b => /Jeda/.test(b.textContent)).click(); 'p'"], ["wait", 900], ["shot", "public/streaming-video-dark.png", ".iso-art", 1.5]]

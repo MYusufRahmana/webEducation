@@ -1578,3 +1578,109 @@
 :root[data-theme="dark"] .sys-pill.sys-card .cd-instance rect { fill: #f6efe4; }
 :root[data-theme="dark"] .sys-pill.sys-card .cd-instance[data-v="2"] rect { fill: #ece5f8; }
 .sys-svg .sys-pill.sys-card.cd-station[data-part]:not([data-focus]), .sys-svg[data-focus] .sys-pill.sys-card.cd-station[data-part]:not([data-focus]) { opacity: 0.5; }
+
+/* ------------------------------------------------------------------ streaming video */
+.sys-card text.sys-card-text.cd-mid { text-anchor: middle; }
+.sys-card text.st-big { font: 800 30px var(--mono); fill: #2a2722; text-anchor: start; }
+.sys-card text.st-big2 { font: 800 17px var(--mono); fill: #2a2722; text-anchor: start; }
+/* fictional poster */
+.sys-pill.sys-card .st-poster rect { fill: #f3b98a; stroke: var(--sys-ink); stroke-width: 1.2; }
+.sys-pill.sys-card .st-poster .st-sun, .sys-pill.sys-card .st-screen .st-sun { fill: #fbe08a; stroke: none; }
+.sys-pill.sys-card .st-poster .st-hill { fill: #8f78c4; stroke: none; opacity: 0.85; }
+.sys-card text.sys-card-text.st-poster-text { fill: #2a2722; }
+.sys-pill.sys-card .st-ver rect { fill: #f6efe4; stroke: #cfc5b6; }
+.sys-pill.sys-card .st-ver[data-b="1"] rect { fill: #e4f1df; stroke: #7fb57a; }
+.sys-pill.sys-card .st-ver[data-b="3"] rect { fill: #e3ecf9; stroke: #6b93d6; }
+.sys-pill.sys-card .st-ver[data-b="5"] rect { fill: #ece5f8; stroke: #8f78c4; }
+/* servers and load */
+.sys-pill.sys-card .st-server > rect { fill: #faf6ee; stroke: #d8cdbb; stroke-width: 1.2; }
+.sys-pill.sys-card .st-server[data-andi="true"] > rect { stroke: #2e6bd1; stroke-width: 2; }
+.sys-pill.sys-card .st-server[data-fault] > rect { stroke: #b8372b; fill: #fbe2de; }
+.st-person circle, .st-person path { fill: #d0c1ec; stroke: var(--sys-ink); stroke-width: 1; }
+.sys-pill.sys-card .st-bar-bg { fill: #ebe3d6; stroke: none; }
+.sys-pill.sys-card .st-bar .st-bar-fill { fill: #4f9a55; stroke: none; }
+.sys-pill.sys-card .st-bar[data-over] .st-bar-fill { fill: #c0392b; }
+.sys-pill.sys-card .st-progress .st-bar-fill { fill: #d9782c; stroke: none; }
+.sys-pill.sys-card .st-counter rect { fill: #fff3e3; stroke: #e0b27a; }
+/* player */
+.sys-pill.sys-card .st-screen > rect { fill: #1f2421; stroke: var(--sys-ink); stroke-width: 1.4; }
+.sys-pill.sys-card .st-screen .st-scene { fill: #f3b98a; stroke: none; }
+.sys-pill.sys-card .st-screen[data-state="idle"] .st-scene, .sys-pill.sys-card .st-screen[data-state="menyiapkan"] .st-scene { fill: #6c6253; }
+.sys-pill.sys-card .st-screen[data-state="mengisi"] .st-scene, .sys-pill.sys-card .st-screen[data-stall] .st-scene { fill: #8a7d6b; }
+.sys-card .st-screen-icon { font: 700 26px var(--font); fill: #fffdf8; text-anchor: middle; }
+.sys-pill.sys-card .st-state rect { fill: #f1ebe1; stroke: #cfc5b6; }
+.sys-pill.sys-card .st-state[data-state="memutar"] rect { fill: #dcebd8; stroke: #2e7a3a; }
+.sys-pill.sys-card .st-state[data-state="menyiapkan"] rect { fill: #e3ecf9; stroke: #2e6bd1; }
+.sys-pill.sys-card .st-state[data-state="mengisi"] rect, .sys-pill.sys-card .st-state[data-state="stall"] rect { fill: #fbe2de; stroke: #b8372b; }
+.sys-card .st-state text { font: 700 12px var(--font); fill: #2a2722; text-anchor: start; }
+/* buffer rack: segments coloured by bitrate, and always labelled */
+.sys-pill.sys-card .st-slot { fill: none; stroke: #cfc5b6; stroke-dasharray: 4 3; stroke-width: 1.2; }
+.sys-pill.sys-card .st-seg rect:not(.st-slot) { stroke: var(--sys-ink); stroke-width: 1.2; }
+.sys-pill.sys-card .st-seg[data-b="1"] rect:not(.st-slot) { fill: #cfe7c8; }
+.sys-pill.sys-card .st-seg[data-b="3"] rect:not(.st-slot) { fill: #cddcf3; }
+.sys-pill.sys-card .st-seg[data-b="5"] rect:not(.st-slot) { fill: #ddd2f3; }
+.sys-pill.sys-card .st-seg[data-playing] rect { stroke-width: 2.4; }
+.st-playmark { stroke: #d9782c; stroke-width: 3; stroke-linecap: round; }
+/* lines: only the one being explained is lit */
+.st-line { fill: none; stroke: var(--text-2); stroke-width: 1.6; stroke-dasharray: 4 6; opacity: 0.35; stroke-linecap: round; }
+.st-line[data-kind="dist"][data-on] { stroke: #4f9a55; }
+.st-line[data-kind="req"][data-on] { stroke: #8f78c4; }
+.st-line[data-kind="seg"][data-on] { stroke: #d98a3a; }
+.st-line[data-on] { opacity: 1; stroke-width: 3.2; stroke-dasharray: none; }
+.st-token rect { stroke: var(--sys-ink); stroke-width: 1.4; fill: #ffe0b8; }
+.st-token[data-b="1"] rect { fill: #cfe7c8; }
+.st-token[data-b="3"] rect { fill: #cddcf3; }
+.st-token[data-b="5"] rect { fill: #ddd2f3; }
+.st-token text { font: 700 12px var(--mono); fill: #2a2722; text-anchor: middle; }
+.st-line-label rect { fill: #fffdf8; stroke: var(--sys-ink); stroke-width: 1; }
+.st-line-label text { font: 700 11px var(--font); fill: #2a2722; text-anchor: middle; }
+/* extra panels */
+.sys-pill.sys-card .st-chip rect { fill: #f6efe4; stroke: #cfc5b6; stroke-width: 1.2; }
+.sys-pill.sys-card .st-chip[data-on] rect { fill: #d3e5b1; stroke: #7d9a4f; stroke-width: 1.6; }
+.sys-card .st-chip text { font: 700 12px var(--font); fill: #2a2722; text-anchor: middle; }
+.st-chip { cursor: pointer; }
+.sys-pill.sys-card .st-chip:hover rect, .sys-pill.sys-card .st-chip:focus-visible rect { stroke: #2e6bd1; }
+.st-chip:focus-visible { outline: none; }
+.sys-pill.sys-card .st-ladder rect { fill: #ebe3d6; stroke: #cfc5b6; }
+.sys-pill.sys-card .st-ladder[data-b="1"] rect { fill: #cfe7c8; }
+.sys-pill.sys-card .st-ladder[data-b="3"] rect { fill: #cddcf3; }
+.sys-pill.sys-card .st-ladder[data-b="5"] rect { fill: #ddd2f3; }
+.sys-pill.sys-card .st-ladder[data-on] rect { stroke: var(--sys-ink); stroke-width: 2; }
+.sys-pill.sys-card .st-spot rect { fill: #f6efe4; stroke: #cfc5b6; }
+.sys-pill.sys-card .st-spot[data-on] rect { fill: #fbe2de; stroke: #b8372b; stroke-width: 2; }
+.st-arrow-s { stroke: var(--text-2); stroke-width: 1.6; }
+/* dark theme: cards keep their paper colours */
+:root[data-theme="dark"] .sys-pill.sys-card .st-server > rect { fill: #faf6ee; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-server[data-fault] > rect { fill: #fbe2de; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-ver rect, :root[data-theme="dark"] .sys-pill.sys-card .st-chip rect, :root[data-theme="dark"] .sys-pill.sys-card .st-spot rect { fill: #f6efe4; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-ver[data-b="1"] rect { fill: #e4f1df; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-ver[data-b="3"] rect { fill: #e3ecf9; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-ver[data-b="5"] rect { fill: #ece5f8; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-chip[data-on] rect { fill: #d3e5b1; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-spot[data-on] rect { fill: #fbe2de; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-poster rect { fill: #f3b98a; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-counter rect { fill: #fff3e3; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-bar-bg { fill: #ebe3d6; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-bar .st-bar-fill { fill: #4f9a55; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-bar[data-over] .st-bar-fill { fill: #c0392b; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-progress .st-bar-fill { fill: #d9782c; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-screen > rect { fill: #1f2421; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-screen .st-scene { fill: #f3b98a; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-state rect { fill: #f1ebe1; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-state[data-state="memutar"] rect { fill: #dcebd8; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-state[data-state="menyiapkan"] rect { fill: #e3ecf9; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-state[data-state="mengisi"] rect, :root[data-theme="dark"] .sys-pill.sys-card .st-state[data-state="stall"] rect { fill: #fbe2de; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-seg[data-b="1"] rect:not(.st-slot) { fill: #cfe7c8; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-seg[data-b="3"] rect:not(.st-slot) { fill: #cddcf3; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-seg[data-b="5"] rect:not(.st-slot) { fill: #ddd2f3; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-ladder[data-b="1"] rect { fill: #cfe7c8; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-ladder[data-b="3"] rect { fill: #cddcf3; }
+:root[data-theme="dark"] .sys-pill.sys-card .st-ladder[data-b="5"] rect { fill: #ddd2f3; }
+.sys-svg[data-focus] .st-line, .sys-svg[data-focus] .st-token { opacity: revert-layer; }
+/* phones: the three areas stack vertically */
+@media (max-width: 760px) {
+  .iso-art[data-topic="streaming-video"] { overflow-x: visible; }
+  .iso-art[data-topic="streaming-video"]::after { display: none !important; }
+  .iso-art[data-topic="streaming-video"] .figure-host svg { min-width: 0 !important; max-height: none !important; width: 100%; height: auto; }
+}
+.sys-pill.sys-card .st-seg rect.st-used { fill: rgba(255, 253, 248, 0.7) !important; stroke: none !important; }

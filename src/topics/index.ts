@@ -3,6 +3,7 @@ import { messageQueue } from "./message-queue";
 import { api } from "./api";
 import { dns } from "./dns";
 import { cdn } from "./cdn";
+import { streaming } from "./streaming";
 import { routing } from "./routing";
 import { objectStorage } from "./object-storage";
 import { https } from "./https";
@@ -26,7 +27,7 @@ export const CATEGORIES = [
 ];
 
 /** Published lessons, in curriculum order. */
-export const TOPICS: TopicModule<any>[] = [loadBalancer, dns, routing, cdn, api, messageQueue, objectStorage, replication, cache, dbIndex, sharding, https, rateLimit, waitingRoom, cicd];
+export const TOPICS: TopicModule<any>[] = [loadBalancer, dns, routing, cdn, streaming, api, messageQueue, objectStorage, replication, cache, dbIndex, sharding, https, rateLimit, waitingRoom, cicd];
 
 /** Old lesson addresses that now live inside another lesson. */
 const SLUG_ALIASES: Record<string, string> = { "dns-sehari-hari": "dns" };
