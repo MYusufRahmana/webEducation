@@ -1,0 +1,43 @@
+[
+  [
+    "wait",
+    300
+  ],
+  [
+    "eval",
+    "(()=>{const t=document.querySelector('.tj-terminal');if(t.dataset.phase!=='done')throw Error('Reduced motion did not show result');if(t.getAnimations({subtree:true}).length)throw Error('Animation despite reduced motion');if(!t.querySelector('.tj-terminal-output').textContent.includes('192.168.1.25'))throw Error('No result');return 'Reduced motion immediate result passed'})()"
+  ],
+  [
+    "shot",
+    "shots/troubleshooting-after-dark.png",
+    "html",
+    1,
+    [
+      0,
+      0,
+      1440,
+      1000
+    ]
+  ],
+  [
+    "eval",
+    "location.search='?topik=troubleshooting-jaringan&kode=cmd-release'"
+  ],
+  [
+    "until",
+    "document.querySelector('.tj-terminal')?.dataset.phase==='ready'",
+    10000
+  ],
+  [
+    "eval",
+    "(()=>{if(document.querySelector('.tj-terminal').dataset.phase!=='ready')throw Error('Changing command did not wait');document.querySelector('.tj-terminal-primary').click();})()"
+  ],
+  [
+    "wait",
+    100
+  ],
+  [
+    "eval",
+    "(()=>{if(document.querySelector('.tj-terminal').dataset.phase!=='done')throw Error('Reduced motion explicit result');return 'Changing command remains explicit with reduced motion'})()"
+  ]
+]

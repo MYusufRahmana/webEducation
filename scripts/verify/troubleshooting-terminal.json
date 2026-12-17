@@ -1,0 +1,159 @@
+[
+  [
+    "until",
+    "document.querySelector('.tj-terminal')?.dataset.phase==='done'",
+    10000
+  ],
+  [
+    "eval",
+    "(()=>{if(!document.querySelector('.tj-terminal'))throw Error('Terminal missing');return {phase:document.querySelector('.tj-terminal').dataset.phase,command:document.querySelector('.tj-terminal-prompt').textContent,rows:document.querySelectorAll('.ref-row').length}})()"
+  ],
+  [
+    "eval",
+    "document.querySelector('.tj-terminal-primary').click()"
+  ],
+  [
+    "wait",
+    150
+  ],
+  [
+    "eval",
+    "document.querySelector('.tj-terminal-primary').click()"
+  ],
+  [
+    "eval",
+    "(()=>{window.pausedText=document.querySelector('.tj-terminal-prompt strong').textContent;return {paused:document.querySelector('.tj-terminal').dataset.paused,typed:window.pausedText}})()"
+  ],
+  [
+    "shot",
+    "shots/troubleshooting-typing.png",
+    "html",
+    1,
+    [
+      0,
+      0,
+      1440,
+      1000
+    ]
+  ],
+  [
+    "wait",
+    300
+  ],
+  [
+    "eval",
+    "(()=>{if(window.pausedText!==document.querySelector('.tj-terminal-prompt strong').textContent)throw Error('Pause failed');document.querySelector('.tj-terminal-primary').click();return 'Pause passed'})()"
+  ],
+  [
+    "wait",
+    3500
+  ],
+  [
+    "eval",
+    "(()=>{if(document.querySelector('.tj-terminal').dataset.phase!=='done')throw Error('Playback not complete');if(!document.querySelector('.tj-terminal-output').textContent.includes('192.168.1.25'))throw Error('Output missing');return 'Typing and output passed'})()"
+  ],
+  [
+    "shot",
+    "shots/troubleshooting-after-light.png",
+    "html",
+    1,
+    [
+      0,
+      0,
+      1440,
+      1000
+    ]
+  ],
+  [
+    "eval",
+    "document.querySelector('.tj-terminal-fields button').click()"
+  ],
+  [
+    "wait",
+    100
+  ],
+  [
+    "eval",
+    "(()=>{if(!document.querySelector('.tj-terminal-meaning').textContent.includes('Alamat perangkat'))throw Error('Annotation failed');document.querySelector('.tj-terminal-primary').click();})()"
+  ],
+  [
+    "wait",
+    150
+  ],
+  [
+    "eval",
+    "(()=>{if(document.querySelector('.tj-terminal').dataset.phase!=='typing')throw Error('Replay');document.querySelector('.tj-terminal-skip').click();})()"
+  ],
+  [
+    "wait",
+    100
+  ],
+  [
+    "eval",
+    "(()=>{if(document.querySelector('.tj-terminal').dataset.phase!=='done')throw Error('Skip');})()"
+  ],
+  [
+    "click",
+    ".tj-terminal-toolbar .ref-copy"
+  ],
+  [
+    "wait",
+    150
+  ],
+  [
+    "eval",
+    "(()=>{if(!document.querySelector('.tj-terminal-toolbar .ref-copy').textContent.includes('Tersalin'))throw Error('Copy');return 'Annotation, replay, skip and copy passed'})()"
+  ],
+  [
+    "eval",
+    "location.search='?topik=troubleshooting-jaringan&kode=cmd-release'"
+  ],
+  [
+    "wait",
+    600
+  ],
+  [
+    "eval",
+    "(()=>{if(document.querySelector('.tj-terminal').dataset.phase!=='ready')throw Error('Changing command autoplayed');if(!document.querySelector('.tj-terminal-impact').textContent.includes('Memutus'))throw Error('Missing impact');document.querySelector('.tj-terminal-primary').click();})()"
+  ],
+  [
+    "wait",
+    200
+  ],
+  [
+    "eval",
+    "(()=>{if(document.querySelector('.tj-terminal').dataset.phase!=='typing')throw Error('Changing command playback');return 'Explicit playback for changing commands passed'})()"
+  ],
+  [
+    "eval",
+    "location.search='?topik=troubleshooting-jaringan&kode=cmd-tnc'"
+  ],
+  [
+    "wait",
+    700
+  ],
+  [
+    "eval",
+    "document.querySelector('.tj-terminal-skip').click()"
+  ],
+  [
+    "wait",
+    100
+  ],
+  [
+    "eval",
+    "(()=>{if(document.querySelector('.tj-terminal').dataset.shell!=='PowerShell')throw Error('Shell');if(document.querySelector('.tj-terminal-output').textContent.includes('Wireless LAN adapter'))throw Error('Stale output');if(!document.querySelector('.tj-terminal-output').textContent.includes('TcpTestSucceeded'))throw Error('PowerShell output');return 'Shell switch and clean output passed'})()"
+  ],
+  [
+    "shot",
+    "shots/troubleshooting-powershell.png",
+    "html",
+    1,
+    [
+      0,
+      0,
+      1440,
+      1000
+    ]
+  ]
+]

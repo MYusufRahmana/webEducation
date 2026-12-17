@@ -2,6 +2,8 @@ import { HTTP_NOTES, INTERNAL_NOTES, NOTES } from "./respons-api/data";
 import { ResponsApiPage, SLUG } from "./respons-api/Page";
 import { FILTER_LABEL, HEADERS, METHODS, NOTES as MH_NOTES } from "./method-header/data";
 import { MethodHeaderPage, SLUG as MH_SLUG } from "./method-header/Page";
+import { COMMANDS as TJ_COMMANDS, FILTER_LABEL as TJ_FILTER, NOTES as TJ_NOTES, PROBLEMS as TJ_PROBLEMS } from "./troubleshooting/data";
+import { SLUG as TJ_SLUG, TroubleshootingPage } from "./troubleshooting/Page";
 import type { ReferenceModule } from "./types";
 
 export const methodHeader: ReferenceModule = {
@@ -44,8 +46,28 @@ export const responsApi: ReferenceModule = {
   Page: ResponsApiPage,
 };
 
+export const troubleshooting: ReferenceModule = {
+  slug: TJ_SLUG,
+  category: "jaringan",
+  title: "Jaringan Bermasalah? Periksa dari Sini.",
+  shortName: "Troubleshooting Jaringan",
+  summary: "Kumpulan perintah Windows, cara membaca hasil, dan langkah penanganan masalah jaringan: IP, gateway, DNS, jalur, port, Wi-Fi, dan IP bentrok.",
+  level: "Referensi",
+  minutes: 12,
+  countLabel: `${TJ_COMMANDS.length + TJ_PROBLEMS.length} catatan`,
+  image: (theme) => `${import.meta.env.BASE_URL}troubleshooting-jaringan-${theme}.png`,
+  searchEntries: () =>
+    TJ_NOTES.map((n) => ({
+      title: n.kind === "cmd" ? `${n.shell}: ${n.cmd}` : `Masalah: ${n.title}`,
+      snippet: n.kind === "cmd" ? n.untuk : n.gejala,
+      text: `${n.keywords} ${TJ_FILTER[n.filter]}`,
+      item: n.id,
+    })),
+  Page: TroubleshootingPage,
+};
+
 /** In catalogue order: the request reference comes before the response reference. */
-export const REFERENCES: ReferenceModule[] = [methodHeader, responsApi];
+export const REFERENCES: ReferenceModule[] = [methodHeader, responsApi, troubleshooting];
 
 /** The simulation that the response reference replaced lived at ?topik=request-gagal. */
 const ALIASES: Record<string, string> = { "request-gagal": "respons-api" };

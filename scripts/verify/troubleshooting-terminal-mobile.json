@@ -1,0 +1,22 @@
+[
+  ["wait", 500],
+  ["eval", "(()=>{if(document.documentElement.scrollWidth>innerWidth)throw Error('List overflow');if(document.querySelector('.tj-terminal-prompt strong').textContent!=='')throw Error('Hidden terminal already typed');return 'Hidden mobile playback waits'})()"],
+  ["click", ".ref-row-toggle"],
+  ["wait", 200],
+  ["eval", "(()=>{if(getComputedStyle(document.querySelector('.ref-index')).display!=='none')throw Error('Mobile list did not close');if(document.querySelector('.tj-terminal').dataset.phase!=='typing')throw Error('Mobile typing did not start');document.querySelector('.tj-terminal-primary').click();})()"],
+  ["shot", "shots/troubleshooting-mobile-typing.png", "html", 1, [0,0,390,844]],
+  ["eval", "document.querySelector('.tj-terminal-skip').click()"],
+  ["wait", 120],
+  ["eval", "(()=>{if(document.querySelector('.tj-terminal').dataset.phase!=='done')throw Error('Mobile result');if(document.documentElement.scrollWidth>innerWidth)throw Error('Result overflow');return 'Mobile typing and result passed'})()"],
+  ["shot", "shots/troubleshooting-mobile-result.png", "html", 1, [0,0,390,844]],
+  ["eval", "document.querySelector('.ref-back').click()"],
+  ["wait", 150],
+  ["eval", "(()=>{if(getComputedStyle(document.querySelector('.ref-index')).display==='none')throw Error('Back failed');document.getElementById('tj-tab-problems').click();})()"],
+  ["wait", 150],
+  ["eval", "(()=>{if(document.querySelectorAll('.ref-row').length!==8)throw Error('Problem list');return 'Mobile back and eight problem guides passed'})()"],
+  ["eval", "location.search='?topik=troubleshooting-jaringan&kode=cmd-listen3000'"],
+  ["wait", 400],
+  ["eval", "document.querySelector('.tj-terminal-skip').click()"],
+  ["wait", 100],
+  ["eval", "(()=>{if(document.documentElement.scrollWidth>innerWidth)throw Error('Long command overflow');if(document.querySelector('.tj-terminal').dataset.shell!=='PowerShell')throw Error('PowerShell shell');return 'Long command and direct link passed'})()"]
+]

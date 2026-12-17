@@ -50,7 +50,7 @@ export interface CatalogItem {
 }
 
 /** Where each reference sits in its category: right after this lesson. */
-const REFERENCE_AFTER: Record<string, string> = { "method-header": "api", "respons-api": "api" };
+const REFERENCE_AFTER: Record<string, string> = { "method-header": "api", "respons-api": "api", "troubleshooting-jaringan": "streaming-video" };
 
 /** Categories that have lessons, each with its lessons and references in curriculum order. */
 export const catalog = () =>

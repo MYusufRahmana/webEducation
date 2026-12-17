@@ -1,0 +1,1 @@
+[["until","document.querySelector('.tj-terminal')?.dataset.phase==='done'",12000],["shot","public/troubleshooting-jaringan-light.png",".ref-browser",1,[0,0,1138,585]]]
