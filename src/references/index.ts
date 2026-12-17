@@ -4,6 +4,8 @@ import { FILTER_LABEL, HEADERS, METHODS, NOTES as MH_NOTES } from "./method-head
 import { MethodHeaderPage, SLUG as MH_SLUG } from "./method-header/Page";
 import { COMMANDS as TJ_COMMANDS, FILTER_LABEL as TJ_FILTER, NOTES as TJ_NOTES, PROBLEMS as TJ_PROBLEMS } from "./troubleshooting/data";
 import { SLUG as TJ_SLUG, TroubleshootingPage } from "./troubleshooting/Page";
+import { CATEGORY_LABEL as SQL_CATEGORY, NOTES as SQL_NOTES } from "./sql/data";
+import { SLUG as SQL_SLUG, SqlPage } from "./sql/Page";
 import type { ReferenceModule } from "./types";
 
 export const methodHeader: ReferenceModule = {
@@ -66,8 +68,28 @@ export const troubleshooting: ReferenceModule = {
   Page: TroubleshootingPage,
 };
 
+export const sqlBackend: ReferenceModule = {
+  slug: SQL_SLUG,
+  category: "data",
+  title: "SQL untuk Backend: Dari Mencari Data sampai Menyimpan Pesanan",
+  shortName: "SQL untuk Backend",
+  summary: "Catatan SQL (PostgreSQL) dengan satu kasus toko tiket konser: membaca, menyaring, JOIN, merangkum, menulis data, transaksi, query berparameter, error umum, dan performa dasar.",
+  level: "Referensi",
+  minutes: 15,
+  countLabel: `${SQL_NOTES.length} catatan`,
+  image: (theme) => `${import.meta.env.BASE_URL}sql-backend-${theme}.png`,
+  searchEntries: () =>
+    SQL_NOTES.map((n) => ({
+      title: `SQL: ${n.title}`,
+      snippet: n.untuk,
+      text: `${n.keyword} ${n.keywords} ${SQL_CATEGORY[n.category]}`,
+      item: n.id,
+    })),
+  Page: SqlPage,
+};
+
 /** In catalogue order: the request reference comes before the response reference. */
-export const REFERENCES: ReferenceModule[] = [methodHeader, responsApi, troubleshooting];
+export const REFERENCES: ReferenceModule[] = [methodHeader, responsApi, troubleshooting, sqlBackend];
 
 /** The simulation that the response reference replaced lived at ?topik=request-gagal. */
 const ALIASES: Record<string, string> = { "request-gagal": "respons-api" };

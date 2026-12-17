@@ -1,0 +1,1 @@
+[["wait",3500],["eval","[...document.querySelectorAll('.sq-result-actions button')][1].click();'x'"],["wait",300],["eval","document.querySelectorAll('.sq-table th button')[4].click();document.activeElement.blur();document.querySelector('.ref-note-panel').scrollTop=250;'x'"],["wait",300],["shot","public/sql-backend-light.png","html",1.1,[270,445,1140,585]]]
